@@ -92,7 +92,7 @@ await supabase
         }
 
         salary={
-          career.salary || "Γé╣5L - Γé╣30L"
+          career.salary || "Γ�╣5L - Γ�╣30L"
         }
 
         demand={

@@ -383,9 +383,9 @@ snap-center
                   >
 
                     {(item.tags || [
-                      "ðŸ“ˆ High Growth",
-                      "ðŸŒ Global Scope",
-                      "ðŸš€ Future Ready",
+                      "📈 High Growth",
+                      "🌍 Global Scope",
+                      "🚀 Future Ready",
                     ]).map(
                       (
                         tag: string,

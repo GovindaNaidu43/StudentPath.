@@ -92,7 +92,7 @@ export default function AdminMediaPage() {
   }
 
   function formatSize(bytes?: number) {
-    if (!bytes) return "â€”";
+    if (!bytes) return "—";
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
@@ -287,7 +287,7 @@ export default function AdminMediaPage() {
                           rel="noopener noreferrer"
                           className="text-xs text-zinc-400 hover:text-white transition"
                         >
-                          Open â†—
+                          Open ↗
                         </a>
                       </div>
                     </div>
@@ -296,7 +296,7 @@ export default function AdminMediaPage() {
               </div>
             ) : (
               <div className="text-center py-24">
-                <div className="text-5xl mb-6">ðŸŽ¬</div>
+                <div className="text-5xl mb-6">🎬</div>
                 <h3 className="text-2xl font-black mb-3">No media files</h3>
                 <p className="text-zinc-500">
                   Upload images or videos to get started.

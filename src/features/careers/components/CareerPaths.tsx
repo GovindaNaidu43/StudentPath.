@@ -82,7 +82,7 @@ export default function CareerPaths({
             leading-[0.95]
             "
           >
-            There Isnâ€™t
+            There Isn’t
             <br />
             Only One Way
           </h2>
@@ -464,9 +464,9 @@ export default function CareerPaths({
                   >
 
                     {(path.tags || [
-                      "ðŸš€ Growth",
-                      "ðŸ“š Learning",
-                      "ðŸŒ Opportunities",
+                      "🚀 Growth",
+                      "📚 Learning",
+                      "🌍 Opportunities",
                     ]).map((tag, i) => (
 
                       <div

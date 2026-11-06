@@ -10,7 +10,7 @@ export default function ExploreFooter() {
           {/* BRAND */}
           <div className="lg:col-span-2">
             <h2 className="text-4xl font-black tracking-tight text-white mb-4">
-              StudentPath<span className="text-fuchsia-400">âœ¦</span>
+              StudentPath<span className="text-fuchsia-400">✦</span>
             </h2>
 
             <p className="text-zinc-300 max-w-md text-base leading-relaxed mb-6">
@@ -101,9 +101,9 @@ export default function ExploreFooter() {
 
         {/* BOTTOM */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-medium text-zinc-400">
-          <p>Â© 2026 StudentPath Inc. All rights reserved.</p>
+          <p>© 2026 StudentPath Inc. All rights reserved.</p>
           <p className="flex items-center gap-1.5">
-            Designed with <span className="text-fuchsia-400">â™¥</span> for the next generation of students.
+            Designed with <span className="text-fuchsia-400">♥</span> for the next generation of students.
           </p>
         </div>
       </div>

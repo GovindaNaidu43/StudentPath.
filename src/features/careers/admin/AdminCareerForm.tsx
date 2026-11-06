@@ -21,9 +21,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────
    TYPES
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────── */
 
 type Props = {
   career: any;
@@ -38,9 +38,9 @@ type SectionId =
   | "roadmap"
   | "future";
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────
    SECTION REGISTRY
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────── */
 
 const SECTIONS: {
   id: SectionId;
@@ -100,9 +100,9 @@ const SECTIONS: {
   },
 ];
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────
    SHARED UI PRIMITIVES
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────── */
 
 const inputCls =
   "w-full rounded-xl bg-white/[0.05] border border-white/10 px-4 py-3 outline-none focus:border-fuchsia-500/80 focus:bg-white/[0.07] transition-all duration-200 text-sm placeholder-zinc-600";
@@ -201,9 +201,9 @@ function CardShell({
   );
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────
    MAIN COMPONENT
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────── */
 
 export default function AdminCareerForm({ career }: Props) {
   const [isPending, startTransition] = useTransition();
@@ -221,7 +221,7 @@ export default function AdminCareerForm({ career }: Props) {
   );
   const [activeSection, setActiveSection] = useState<SectionId>("overview");
 
-  /* â”€â”€â”€ Stable key helper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── Stable key helper ─────────────── */
   // Each array item gets a stable _key so we never use key={index}.
   // This is the fix for "typing one character loses focus".
   function stableKey() {
@@ -253,14 +253,14 @@ export default function AdminCareerForm({ career }: Props) {
     future_roles: withKeys(career.future_roles),
   }));
 
-  /* â”€â”€â”€ Field helpers (unchanged) â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── Field helpers (unchanged) ─────── */
 
   function updateField(key: string, value: string) {
     setSaveStatus("idle");
     setFormData((prev) => ({ ...prev, [key]: value }));
   }
 
-  /* â”€â”€â”€ Insights (unchanged) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── Insights (unchanged) ──────────── */
 
   function updateInsight(index: number, key: string, value: string) {
     setSaveStatus("idle");
@@ -295,7 +295,7 @@ export default function AdminCareerForm({ career }: Props) {
     }));
   }
 
-  /* â”€â”€â”€ Why Exists (unchanged) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── Why Exists (unchanged) ─────────── */
 
   function updateWhyBlock(index: number, key: string, value: string) {
     setSaveStatus("idle");
@@ -328,7 +328,7 @@ export default function AdminCareerForm({ career }: Props) {
     }));
   }
 
-  /* â”€â”€â”€ Scenes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── Scenes ─────────────── */
 
   function updateScene(index: number, key: string, value: string) {
     setSaveStatus("idle");
@@ -362,7 +362,7 @@ export default function AdminCareerForm({ career }: Props) {
     }));
   }
 
-  /* â”€â”€â”€ Path Steps â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── Path Steps ─────────── */
 
   function updatePathStep(index: number, key: string, value: any) {
     setSaveStatus("idle");
@@ -396,7 +396,7 @@ export default function AdminCareerForm({ career }: Props) {
     }));
   }
 
-  /* â”€â”€â”€ Future Roles â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── Future Roles ──────── */
 
   function updateFutureRole(index: number, key: string, value: string) {
     setSaveStatus("idle");
@@ -426,7 +426,7 @@ export default function AdminCareerForm({ career }: Props) {
     }));
   }
 
-  /* â”€â”€â”€ Form submit (unchanged) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── Form submit (unchanged) ────────── */
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -442,14 +442,14 @@ export default function AdminCareerForm({ career }: Props) {
     });
   }
 
-  /* â”€â”€â”€ Save status UI helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── Save status UI helpers ─────────── */
 
   const SaveStatusIndicator = () => {
     if (isPending) {
       return (
         <span className="flex items-center gap-1.5 text-fuchsia-400 text-xs font-medium">
           <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400 animate-pulse" />
-          Savingâ€¦
+          Saving…
         </span>
       );
     }
@@ -477,7 +477,7 @@ export default function AdminCareerForm({ career }: Props) {
     );
   };
 
-  /* â”€â”€â”€ Save button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── Save button ────────────────────── */
 
   const SaveButton = ({ className = "" }: { className?: string }) => (
     <button
@@ -494,18 +494,18 @@ export default function AdminCareerForm({ career }: Props) {
       `}
     >
       {isPending && <Loader2 size={14} className="animate-spin" />}
-      {isPending ? "Savingâ€¦" : "Save Changes"}
+      {isPending ? "Saving…" : "Save Changes"}
     </button>
   );
 
-  /* â”€â”€â”€ Render â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── Render ─────────────────────────── */
 
   return (
     <div className="flex flex-col h-full">
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+      {/* ══════════════════════════════════════
           STICKY TOP HEADER
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      ══════════════════════════════════════ */}
 
       <header className="sticky top-0 z-50 shrink-0 border-b border-white/[0.07] bg-black/70 backdrop-blur-2xl">
         <div className="flex items-center justify-between gap-4 px-4 md:px-6 h-14">
@@ -580,13 +580,13 @@ export default function AdminCareerForm({ career }: Props) {
         </nav>
       </header>
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+      {/* ══════════════════════════════════════
           BODY: SIDEBAR + CONTENT
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      ══════════════════════════════════════ */}
 
       <div className="flex flex-1 min-h-0">
 
-        {/* â”€â”€ DESKTOP LEFT SIDEBAR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── DESKTOP LEFT SIDEBAR ───────────── */}
 
         <aside className="hidden lg:flex flex-col w-56 xl:w-64 shrink-0 sticky top-14 h-[calc(100vh-3.5rem)] border-r border-white/[0.06] bg-black/20 backdrop-blur-xl overflow-y-auto">
           <div className="p-4 pt-6">
@@ -701,9 +701,9 @@ export default function AdminCareerForm({ career }: Props) {
           </div>
         </aside>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-            MAIN CONTENT PANEL â€” SINGLE FORM
-        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+        {/* ══════════════════════════════════════
+            MAIN CONTENT PANEL — SINGLE FORM
+        ══════════════════════════════════════ */}
 
         <main className="flex-1 min-w-0 overflow-y-auto">
           <form
@@ -711,7 +711,7 @@ export default function AdminCareerForm({ career }: Props) {
   onSubmit={handleSubmit}
 >
 
-            {/* â”€â”€ ALWAYS-MOUNTED HIDDEN FIELDS â”€â”€ */}
+            {/* ── ALWAYS-MOUNTED HIDDEN FIELDS ── */}
             <input type="hidden" name="id" value={career.id} />
             <input
               type="hidden"
@@ -739,9 +739,9 @@ export default function AdminCareerForm({ career }: Props) {
               value={JSON.stringify(formData.future_roles)}
             />
 
-            {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-                SECTION 1 â€” OVERVIEW
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            {/* ════════════════════════════════════
+                SECTION 1 — OVERVIEW
+            ════════════════════════════════════ */}
 
             <div
               style={{ display: activeSection === "overview" ? "block" : "none" }}
@@ -799,7 +799,7 @@ export default function AdminCareerForm({ career }: Props) {
                     value={formData.salary}
                     onChange={(e) => updateField("salary", e.target.value)}
                     className={inputCls}
-                    placeholder="e.g. â‚¹6L â€“ â‚¹20L"
+                    placeholder="e.g. ₹6L – ₹20L"
                   />
                 </div>
                 <div>
@@ -836,7 +836,7 @@ export default function AdminCareerForm({ career }: Props) {
                   onChange={(e) => updateField("description", e.target.value)}
                   rows={6}
                   className={textareaCls}
-                  placeholder="Describe the emotional vision, mission, and future potential of this careerâ€¦"
+                  placeholder="Describe the emotional vision, mission, and future potential of this career…"
                 />
               </div>
 
@@ -900,9 +900,9 @@ export default function AdminCareerForm({ career }: Props) {
               />
             </div>
 
-            {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-                SECTION 2 â€” HERO MEDIA
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            {/* ════════════════════════════════════
+                SECTION 2 — HERO MEDIA
+            ════════════════════════════════════ */}
 
             <div
               style={{ display: activeSection === "media" ? "block" : "none" }}
@@ -948,9 +948,9 @@ export default function AdminCareerForm({ career }: Props) {
               />
             </div>
 
-            {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-                SECTION 3 â€” INSIGHTS
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            {/* ════════════════════════════════════
+                SECTION 3 — INSIGHTS
+            ════════════════════════════════════ */}
 
             <div
               style={{ display: activeSection === "insights" ? "block" : "none" }}
@@ -1005,7 +1005,7 @@ export default function AdminCareerForm({ career }: Props) {
                         }
                         rows={3}
                         className={textareaCls}
-                        placeholder="Brief description visible on the cardâ€¦"
+                        placeholder="Brief description visible on the card…"
                       />
                     </div>
                     <div>
@@ -1017,7 +1017,7 @@ export default function AdminCareerForm({ career }: Props) {
                         }
                         rows={5}
                         className={textareaCls}
-                        placeholder="Full expanded detail shown when the card is openedâ€¦"
+                        placeholder="Full expanded detail shown when the card is opened…"
                       />
                     </div>
                   </CardShell>
@@ -1027,9 +1027,9 @@ export default function AdminCareerForm({ career }: Props) {
               </div>
             </div>
 
-            {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-                SECTION 4 â€” WHY IT EXISTS
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            {/* ════════════════════════════════════
+                SECTION 4 — WHY IT EXISTS
+            ════════════════════════════════════ */}
 
             <div
               style={{ display: activeSection === "why" ? "block" : "none" }}
@@ -1067,7 +1067,7 @@ export default function AdminCareerForm({ career }: Props) {
                         }
                         rows={6}
                         className={textareaCls}
-                        placeholder="Explain why this career matters and how it came to beâ€¦"
+                        placeholder="Explain why this career matters and how it came to be…"
                       />
                     </div>
                   </CardShell>
@@ -1077,9 +1077,9 @@ export default function AdminCareerForm({ career }: Props) {
               </div>
             </div>
 
-            {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-                SECTION 5 â€” CAREER SCENES
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            {/* ════════════════════════════════════
+                SECTION 5 — CAREER SCENES
+            ════════════════════════════════════ */}
 
             <div
               style={{ display: activeSection === "scenes" ? "block" : "none" }}
@@ -1117,7 +1117,7 @@ export default function AdminCareerForm({ career }: Props) {
                         }
                         rows={4}
                         className={textareaCls}
-                        placeholder="Describe the scene students will visualizeâ€¦"
+                        placeholder="Describe the scene students will visualize…"
                       />
                     </div>
                     <div>
@@ -1135,9 +1135,9 @@ export default function AdminCareerForm({ career }: Props) {
               </div>
             </div>
 
-            {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-                SECTION 6 â€” ROADMAP
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            {/* ════════════════════════════════════
+                SECTION 6 — ROADMAP
+            ════════════════════════════════════ */}
 
             <div
               style={{ display: activeSection === "roadmap" ? "block" : "none" }}
@@ -1199,7 +1199,7 @@ export default function AdminCareerForm({ career }: Props) {
                         }
                         rows={4}
                         className={textareaCls}
-                        placeholder="Describe what students do in this stepâ€¦"
+                        placeholder="Describe what students do in this step…"
                       />
                     </div>
                   </CardShell>
@@ -1209,9 +1209,9 @@ export default function AdminCareerForm({ career }: Props) {
               </div>
             </div>
 
-            {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-                SECTION 7 â€” FUTURE ROLES
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            {/* ════════════════════════════════════
+                SECTION 7 — FUTURE ROLES
+            ════════════════════════════════════ */}
 
             <div
               style={{ display: activeSection === "future" ? "block" : "none" }}
@@ -1253,7 +1253,7 @@ export default function AdminCareerForm({ career }: Props) {
                         }
                         rows={4}
                         className={textareaCls}
-                        placeholder="Describe this future opportunityâ€¦"
+                        placeholder="Describe this future opportunity…"
                       />
                     </div>
                     <div>
@@ -1277,9 +1277,9 @@ export default function AdminCareerForm({ career }: Props) {
         </main>
       </div>
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+      {/* ══════════════════════════════════════
           DELETE CONFIRMATION MODAL
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      ══════════════════════════════════════ */}
       {isDeleteDialogOpen && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
@@ -1328,7 +1328,7 @@ export default function AdminCareerForm({ career }: Props) {
                 disabled={isDeleting}
                 className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-semibold text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isDeleting ? "Deletingâ€¦" : "Delete Career"}
+                {isDeleting ? "Deleting…" : "Delete Career"}
               </button>
             </div>
           </div>

@@ -393,8 +393,8 @@ shadow-[0_0_20px_rgba(217,70,239,0.35)]
                   "
                 >
                   {item.type === "career"
-                    ? "ðŸ’¼ "
-                    : "ðŸŽ“ "}
+                    ? "💼 "
+                    : "🎓 "}
 
                   {item.title}
                 </p>
@@ -432,7 +432,7 @@ shadow-[0_0_20px_rgba(217,70,239,0.35)]
           >
 
             <div className="text-3xl mb-2">
-              ðŸ”
+              🔍
             </div>
 
             No careers or exams found
@@ -661,8 +661,8 @@ shadow-[0_0_20px_rgba(217,70,239,0.35)]
                 <p className="font-medium">
 
                   {item.type === "career"
-                    ? "ðŸ’¼ "
-                    : "ðŸŽ“ "}
+                    ? "💼 "
+                    : "🎓 "}
 
                   {item.title}
 

@@ -4,7 +4,7 @@ import { saveSettings } from "@/app/admin/actions";
 
 export default async function AdminSettingsPage() {
 
-  /* Try to load settings â€” table may not exist yet */
+  /* Try to load settings — table may not exist yet */
   const supabase = await createSupabaseServerClient();
   const { data: settings } = await supabase
     .from("site_settings")
@@ -138,12 +138,12 @@ export default async function AdminSettingsPage() {
                   },
                   {
                     label: "SUPABASE_ANON_KEY",
-                    value: "eyJhbGciâ€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢",
+                    value: "eyJhbGci••••••••••••",
                     status: "connected",
                   },
                   {
                     label: "GEMINI_API_KEY",
-                    value: "AQ.Ab8RNâ€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢",
+                    value: "AQ.Ab8RN•••••••••",
                     status: "configured",
                   },
                 ].map((env) => (

@@ -82,8 +82,8 @@ export default function AuthPage() {
          * Step 3:
          * Check the user's role from the profiles table.
          *
-         * role = admin   â†’ Admin Dashboard
-         * role = student â†’ Explore Page
+         * role = admin   → Admin Dashboard
+         * role = student → Explore Page
          */
         const {
           data: profile,
@@ -619,7 +619,7 @@ export default function AuthPage() {
                   text-sm
                   "
                 >
-                  Donâ€™t have an account?
+                  Don’t have an account?
 
                   <button
                     type="button"

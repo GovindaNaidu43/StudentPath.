@@ -312,7 +312,7 @@ export default function CareerCard({
                 </p>
 
                 <h3 className="text-2xl font-black text-white">
-                  {salary || "â‚¹10L - â‚¹45L"}
+                  {salary || "₹10L - ₹45L"}
                 </h3>
 
               </div>

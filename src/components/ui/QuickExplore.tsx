@@ -266,7 +266,7 @@ export default function QuickExplore({
                 "
               >
 
-                ðŸ«
+                🏫
 
               </div>
 
@@ -344,7 +344,7 @@ export default function QuickExplore({
                 "
               >
 
-                ðŸ’¡
+                💡
 
               </div>
 

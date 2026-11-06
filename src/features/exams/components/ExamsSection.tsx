@@ -1,30 +1,40 @@
 "use client";
 
-import ContentRow from "@/components/data-display/ContentRow";
+import HotstarContentRow from "@/components/data-display/HotstarContentRow";
+
+type Exam = {
+  id: number;
+  slug: string;
+  title: string;
+  description?: string;
+  category?: string;
+  difficulty?: string;
+  exam_date?: string;
+};
 
 export default function ExamsSection({
   exams,
 }: {
-  exams: any;
+  exams: Exam[];
 }) {
 
   const engineeringExams =
     exams.filter(
-      (exam: any) =>
+      (exam) =>
         exam.category ===
         "Engineering Entrance"
     );
 
   const medicalExams =
     exams.filter(
-      (exam: any) =>
+      (exam) =>
         exam.category ===
         "Medical Entrance"
     );
 
   const governmentExams =
     exams.filter(
-      (exam: any) =>
+      (exam) =>
         exam.category ===
         "Government Exams"
     );
@@ -46,19 +56,19 @@ export default function ExamsSection({
       "
     >
 
-      <ContentRow
+      <HotstarContentRow
         category="Engineering Entrance"
         items={engineeringExams}
         type="exam"
       />
 
-      <ContentRow
+      <HotstarContentRow
         category="Medical Entrance"
         items={medicalExams}
         type="exam"
       />
 
-      <ContentRow
+      <HotstarContentRow
         category="Government Exams"
         items={governmentExams}
         type="exam"

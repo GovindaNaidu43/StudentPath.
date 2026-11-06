@@ -1,269 +1,115 @@
 "use client";
-import Link from "next/link";
-import { useState , useEffect,useRef} from "react";
-import QuickExplore from "@/components/ui/QuickExplore";
-import {Search,} from "lucide-react";
+
+import { useState } from "react";
+import ExploreSidebar, { type SearchItem } from "@/components/navigation/ExploreSidebar";
 import CareerSection from "@/features/careers/components/CareersSection";
 import ExamsSection from "@/features/exams/components/ExamsSection";
 
-export default function ExploreClient({
+type Career = {
+  id: number;
+  title: string;
+  slug: string;
+  description?: string;
+  category?: string;
+  salary?: string;
+  demand?: string;
+  hero_image?: string;
+};
 
+type Exam = {
+  id: number;
+  title: string;
+  slug: string;
+  description?: string;
+  category?: string;
+  difficulty?: string;
+  exam_date?: string;
+};
+
+type Props = {
+  technologyCareers: Career[];
+  engineeringCareers: Career[];
+  designCareers: Career[];
+  spaceCareers: Career[];
+  businessCareers: Career[];
+  biotechCareers: Career[];
+  exams: Exam[];
+};
+
+type Section = "careers" | "exams" | "colleges" | "skills";
+
+export default function ExploreClient({
   technologyCareers,
   engineeringCareers,
   designCareers,
   spaceCareers,
   businessCareers,
   biotechCareers,
-
   exams,
+}: Props) {
+  const [activeSection, setActiveSection] = useState<Section>("careers");
+  const [search, setSearch] = useState("");
 
-}: any) {
+  const allItems: SearchItem[] = [
+    ...technologyCareers,
+    ...engineeringCareers,
+    ...designCareers,
+    ...spaceCareers,
+    ...businessCareers,
+    ...biotechCareers,
+  ].map((career) => ({
+    id: career.id,
+    title: career.title,
+    slug: career.slug,
+    type: "career",
+  }));
 
-  const searchRef = useRef(null);
-  useEffect(() => {
-
-  function handleClick(
-    event: any
-  ) {
-
-    if (
-      searchRef.current &&
-      !(searchRef.current as any)
-        .contains(event.target)
-    ) {
-
-      setOpenSearch(false);
-
-    }
-
-  }
-
-  document.addEventListener(
-    "mousedown",
-    handleClick
+  allItems.push(
+    ...exams.map((exam) => ({
+      id: exam.id,
+      title: exam.title,
+      slug: exam.slug,
+      type: "exam" as const,
+    }))
   );
 
-  return () =>
-    document.removeEventListener(
-      "mousedown",
-      handleClick
-    );
-
-}, []);
-
-const [
-  activeSection,
-  setActiveSection,
-] = useState("careers");
-
-const [search, setSearch] = useState("");
-const [openSearch, setOpenSearch] =
-  useState(false);
-
-  const allItems = [
-
-  ...technologyCareers.map((c: any) => ({
-    type: "career",
-    title: c.title,
-    slug: c.slug,
-  })),
-
-  ...engineeringCareers.map((c: any) => ({
-    type: "career",
-    title: c.title,
-    slug: c.slug,
-  })),
-
-  ...designCareers.map((c: any) => ({
-    type: "career",
-    title: c.title,
-    slug: c.slug,
-  })),
-
-  ...spaceCareers.map((c: any) => ({
-    type: "career",
-    title: c.title,
-    slug: c.slug,
-  })),
-
-  ...businessCareers.map((c: any) => ({
-    type: "career",
-    title: c.title,
-    slug: c.slug,
-  })),
-
-  ...biotechCareers.map((c: any) => ({
-    type: "career",
-    title: c.title,
-    slug: c.slug,
-  })),
-
-  ...exams.map((e: any) => ({
-    type: "exam",
-    title: e.title,
-    slug: e.slug,
-  })),
-];
-
-const filteredResults =
-  search.length > 0
-    ? allItems.filter((item) =>
-        item.title
-          .toLowerCase()
-          .includes(search.toLowerCase())
-      )
+  const filteredResults = search.trim()
+    ? allItems.filter((item) => item.title.toLowerCase().includes(search.toLowerCase()))
     : [];
 
   return (
-
     <>
-   
-      {/* QUICK EXPLORE */}
-
-      <QuickExplore
+      <ExploreSidebar
         activeSection={activeSection}
         setActiveSection={setActiveSection}
+        search={search}
+        setSearch={setSearch}
+        filteredResults={filteredResults}
       />
 
-      {/* DYNAMIC CONTENT */}
+      <div className="relative z-10 animate-in fade-in duration-500">
+        {activeSection === "careers" && (
+          <CareerSection
+            technologyCareers={technologyCareers}
+            engineeringCareers={engineeringCareers}
+            designCareers={designCareers}
+            spaceCareers={spaceCareers}
+            businessCareers={businessCareers}
+            biotechCareers={biotechCareers}
+          />
+        )}
 
-      <div
-        className="
-        relative
+        {activeSection === "exams" && <ExamsSection exams={exams} />}
 
-        z-10
-        md:ml-[60px]
-
-        animate-in
-        fade-in
-
-        duration-500
-        "
-      >
-
-        {/* CAREERS */}
-
-        {
-          activeSection === "careers" && (
-
-            <CareerSection
-              technologyCareers={technologyCareers}
-              engineeringCareers={engineeringCareers}
-              designCareers={designCareers}
-              spaceCareers={spaceCareers}
-              businessCareers={businessCareers}
-              biotechCareers={biotechCareers}
-            />
-
-          )
-        }
-
-        {/* EXAMS */}
-
-        {
-          activeSection === "exams" && (
-
-            <ExamsSection exams={exams} />
-
-          )
-        }
-
-        {/* COLLEGES */}
-
-        {
-          activeSection === "colleges" && (
-
-            <div
-              className="
-              px-6
-              md:px-10
-
-              py-20
-
-              text-center
-              "
-            >
-
-              <h1
-                className="
-                text-5xl
-                md:text-7xl
-
-                font-black
-
-                tracking-[-0.07em]
-                "
-              >
-                Colleges
-              </h1>
-
-              <p
-                className="
-                mt-4
-
-                text-zinc-400
-
-                text-lg
-                "
-              >
-                College section coming soon.
-              </p>
-
-            </div>
-
-          )
-        }
-
-        {/* SKILLS */}
-
-        {
-          activeSection === "skills" && (
-
-            <div
-              className="
-              px-6
-              md:px-10
-
-              py-20
-
-              text-center
-              "
-            >
-
-              <h1
-                className="
-                text-5xl
-                md:text-7xl
-
-                font-black
-
-                tracking-[-0.07em]
-                "
-              >
-                Skills
-              </h1>
-
-              <p
-                className="
-                mt-4
-
-                text-zinc-400
-
-                text-lg
-                "
-              >
-                Skills section coming soon.
-              </p>
-
-            </div>
-
-          )
-        }
-
+        {(activeSection === "colleges" || activeSection === "skills") && (
+          <div className="px-6 py-24 text-center md:px-10">
+            <h1 className="text-4xl font-black tracking-tight text-white md:text-6xl">
+              {activeSection === "colleges" ? "Colleges" : "Skills"}
+            </h1>
+            <p className="mt-4 text-zinc-500">This discovery shelf is coming soon.</p>
+          </div>
+        )}
       </div>
-
     </>
-
   );
-
 }

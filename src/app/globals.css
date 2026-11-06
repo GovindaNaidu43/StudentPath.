@@ -18,6 +18,60 @@ body {
   scrollbar-width: none;
 }
 
+.hero-thumbnail-carousel {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hero-thumbnail-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.ott-scrollbar {
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+  transition: scrollbar-color 180ms ease;
+}
+
+.ott-scrollbar:hover,
+.ott-scrollbar:focus-within {
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.ott-scrollbar::-webkit-scrollbar {
+  height: 5px;
+}
+
+.ott-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ott-scrollbar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+  transition: background 180ms ease;
+}
+
+.ott-scrollbar:hover::-webkit-scrollbar-thumb,
+.ott-scrollbar:focus-within::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.explore-shell {
+  padding-left: 0;
+}
+
+@media (min-width: 768px) {
+  .explore-shell {
+    padding-left: 64px;
+    transition: padding-left 300ms ease;
+  }
+
+  .explore-shell:has(aside:hover) {
+    padding-left: 192px;
+  }
+}
+
 .text-gradient {
   background: linear-gradient(135deg, #a78bfa 0%, #f472b6 50%, #38bdf8 100%);
   -webkit-background-clip: text;

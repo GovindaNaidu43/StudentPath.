@@ -132,7 +132,7 @@ export default function Navbar() {
                 ml-1
               "
             >
-              âœ¦
+              ✦
             </span>
           </Link>
 
@@ -257,7 +257,7 @@ export default function Navbar() {
                     shadow-[0_0_30px_rgba(217,70,239,0.25)]
                   "
                 >
-                  Login â†’
+                  Login →
                 </Link>
               )}
             </div>
@@ -565,7 +565,7 @@ export default function Navbar() {
                     shadow-[0_0_40px_rgba(217,70,239,0.35)]
                   "
                 >
-                  Login â†’
+                  Login →
                 </Link>
               )}
             </motion.div>

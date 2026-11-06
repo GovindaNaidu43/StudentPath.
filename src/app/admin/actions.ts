@@ -18,9 +18,9 @@ function ensureDatabaseOperation(operation: string, error: { message: string } |
   }
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────
    CAREERS
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────── */
 
 export async function createCareer() {
   await requireAdmin();
@@ -32,7 +32,7 @@ export async function createCareer() {
       slug: "new-career-" + Date.now(),
       category: "Future Careers",
       description: "New career description",
-      salary: "â‚¹5L - â‚¹20L",
+      salary: "₹5L - ₹20L",
       demand: "Growing",
       difficulty: "Medium",
       future_scope: "Excellent",
@@ -96,7 +96,7 @@ export async function updateCareer(formData: FormData) {
   revalidatePath(`/career/${slug}`);
   revalidatePath("/admin/careers");
   revalidatePath(`/admin/careers/${id}`);
-  // No redirect â€” stay on the editor so the save status indicator can show.
+  // No redirect — stay on the editor so the save status indicator can show.
 }
 
 export async function deleteCareer(id: string) {
@@ -112,7 +112,7 @@ export async function deleteCareer(id: string) {
   redirect("/admin/careers");
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────
    EXAMS
    
    Required Supabase SQL (run if table doesn't exist):
@@ -130,7 +130,7 @@ export async function deleteCareer(id: string) {
      difficulty text default 'Medium',
      created_at timestamptz default now()
    );
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────── */
 
 export async function createExam() {
   await requireAdmin();
@@ -209,7 +209,7 @@ export async function deleteExam(id: string) {
   redirect("/admin/exams");
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────
    SITE SETTINGS
    
    Required Supabase SQL (run if table doesn't exist):
@@ -226,7 +226,7 @@ export async function deleteExam(id: string) {
    
    -- Insert default row:
    insert into site_settings (site_name) values ('StudentPath');
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────── */
 
 export async function saveSettings(formData: FormData) {
   await requireAdmin();
@@ -236,7 +236,7 @@ export async function saveSettings(formData: FormData) {
   const contact_email = textValue(formData.get("contact_email"), "contact_email", 320);
   const tagline = textValue(formData.get("tagline"), "tagline", 500);
 
-  /* Upsert â€” if no row exists, insert; otherwise update row 1 */
+  /* Upsert — if no row exists, insert; otherwise update row 1 */
   const { error } = await supabase
     .from("site_settings")
     .upsert({

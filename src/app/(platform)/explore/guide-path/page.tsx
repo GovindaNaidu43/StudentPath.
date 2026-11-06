@@ -52,7 +52,7 @@ export default function GuidePathPage() {
             text-fuchsia-300
             mb-6
             ">
-              âœ¦ Personalized Guide Path
+              ✦ Personalized Guide Path
             </div>
 
             <h1 className="text-6xl font-black leading-tight">
@@ -209,7 +209,7 @@ export default function GuidePathPage() {
             hover:scale-105
             transition
             ">
-              Generate My Path âœ¨
+              Generate My Path ✨
             </button>
 
           </div>

@@ -1,666 +1,257 @@
 "use client";
 
 import Link from "next/link";
-
-import {
-  TrendingUp,
-} from "lucide-react";
-
-import {
-  useEffect,
-  useState,
-} from "react";
-
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
 } from "framer-motion";
+import { TrendingUp } from "lucide-react";
 
-export default function TrendingCareerCard({
-  careers,
-}: any) {
+type TrendingCareer = {
+  id: number | string;
+  title?: string;
+  name?: string;
+  description?: string;
+  short_description?: string;
+  hero_image?: string;
+  students?: string;
+};
 
-  const [
-    current,
-    setCurrent,
-  ] = useState(0);
+const HERO_COLLAPSE_CONFIG = {
+  desktop: {
+    initialHeight: "85svh",
+    minHeight: "38svh",
+    collapseDistance: 0.65,
+  },
+  mobile: {
+    initialHeight: "70svh",
+    minHeight: "32svh",
+    collapseDistance: 0.62,
+  },
+  maxBackgroundScale: 1.12,
+  backgroundParallax: "-10%",
+  titleFade: [0, 0.5],
+  descriptionFade: [0.15, 0.7],
+  titleTravel: "-40px",
+};
 
-  const trendingCareers =
-    careers?.slice(0, 5) || [];
+const tags = ["Future Ready", "High Demand", "Remote Friendly"];
 
-  /* AUTO SLIDER */
-
-  useEffect(() => {
-
-    if (
-      trendingCareers.length === 0
-    ) return;
-
-    const interval =
-      setInterval(() => {
-
-        setCurrent((prev) =>
-          prev ===
-          trendingCareers.length - 1
-            ? 0
-            : prev + 1
-        );
-
-      }, 5000);
-
-    return () =>
-      clearInterval(interval);
-
-  }, [trendingCareers.length]);
-
-  if (
-    trendingCareers.length === 0
-  ) {
-
-    return null;
-
-  }
-
-  const career =
-    trendingCareers[current];
-
+function HeroContent({
+  career,
+  titleOpacity,
+  titleY,
+  descriptionOpacity,
+}: {
+  career: TrendingCareer;
+  titleOpacity?: MotionValue<number>;
+  titleY?: MotionValue<string>;
+  descriptionOpacity?: MotionValue<number>;
+}) {
   return (
+    <div className="flex flex-col items-start">
+      <motion.div
+        style={titleOpacity && titleY ? { opacity: titleOpacity, y: titleY } : undefined}
+        className="max-w-[680px]"
+      >
+        <p className="mb-3 text-sm font-semibold text-fuchsia-400 md:mb-4 md:text-lg">Trending Career</p>
+        <h1 className="text-[clamp(2.7rem,8vw,5.5rem)] font-black leading-[0.9] tracking-[-0.08em] text-white">
+          {career.title || career.name}
+        </h1>
+      </motion.div>
 
-    <section className="w-full">
+      <motion.div
+        style={descriptionOpacity ? { opacity: descriptionOpacity } : undefined}
+        className="max-w-xl"
+      >
+        <p className="mt-5 text-sm leading-relaxed text-zinc-300 md:mt-7 md:text-[1.2rem]">
+          {career.description || career.short_description || "Explore futuristic opportunities."}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-2 md:mt-8 md:gap-4">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-white/10 bg-white/10 px-3 py-2 text-xs text-white backdrop-blur-xl md:px-5 md:py-3 md:text-sm"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        <div className="mt-6 flex items-center gap-3 text-sm text-fuchsia-400 md:mt-8 md:text-lg">
+          <TrendingUp size={20} />
+          <span>{career.students || "24.5K students interested"}</span>
+        </div>
+      </motion.div>
 
-      {/* MOBILE VERSION */}
-
-      <div className="md:hidden">
-
+      <div className="mt-7 flex items-center gap-4 md:mt-10">
         <Link
           href={`/career/${career.id}`}
-          className="
-          block
-
-          relative
-
-          overflow-hidden
-
-          rounded-[24px]
-
-          border border-white/10
-
-          bg-[#070b16]
-
-          h-[240px]
-
-          shadow-[0_0_60px_rgba(168,85,247,0.08)]
-          "
+          className="rounded-2xl bg-gradient-to-r from-fuchsia-500 to-purple-600 px-6 py-3 text-sm font-bold text-white transition-transform duration-300 hover:scale-105 md:px-10 md:py-4 md:text-lg"
         >
-
-          {/* IMAGE */}
-
-          <img
-            src={
-              career.hero_image ||
-              "/images/trending-ai.jpg"
-            }
-            alt={
-              career.title ||
-              "Career"
-            }
-            className="
-            w-full
-            h-full
-            object-cover
-            "
-          />
-
-          {/* OVERLAY */}
-
-          <div
-            className="
-            absolute
-            inset-0
-
-            bg-gradient-to-t
-            from-black
-            via-black/30
-            to-transparent
-            "
-          />
-
-          {/* CONTENT */}
-
-          <div
-            className="
-            absolute
-
-            bottom-0
-            left-0
-
-            w-full
-
-            p-5
-            "
-          >
-
-            <h3
-              className="
-              text-[2rem]
-
-              font-black
-
-              tracking-[-0.06em]
-
-              leading-none
-              "
-            >
-
-              {career.title ||
-                career.name}
-
-            </h3>
-
-            <p
-              className="
-              mt-2
-
-              text-zinc-300
-
-              text-sm
-              leading-relaxed
-              "
-            >
-
-              {career.description ||
-                career.short_description}
-
-            </p>
-
-            <div
-              className="
-              mt-4
-
-              flex
-              items-center
-
-              gap-2
-
-              text-fuchsia-400
-              "
-            >
-
-              <TrendingUp
-                size={18}
-              />
-
-              <span className="text-sm">
-
-                {career.students ||
-                  "24.5K students interested"}
-
-              </span>
-
-            </div>
-
-            {/* DOTS */}
-
-            <div
-              className="
-              flex
-              items-center
-
-              gap-2
-
-              mt-5
-              "
-            >
-
-              {trendingCareers.map(
-                (
-                  _: any,
-                  index: number
-                ) => (
-
-                  <div
-                    key={index}
-                    className={`
-                    rounded-full
-
-                    transition-all
-                    duration-500
-
-                    ${
-                      current === index
-                        ? "w-8 h-2 bg-fuchsia-500"
-                        : "w-2 h-2 bg-white/30"
-                    }
-                    `}
-                  />
-
-                )
-
-              )}
-
-            </div>
-
-          </div>
-
+          Explore Career →
         </Link>
-
+        <button
+          type="button"
+          aria-label="Save career"
+          className="h-12 w-12 rounded-2xl border border-white/10 bg-white/10 text-xl backdrop-blur-xl transition-transform duration-300 hover:scale-105 hover:bg-white/20 md:h-16 md:w-16 md:text-2xl"
+        >
+          ♡
+        </button>
       </div>
+    </div>
+  );
+}
 
-      {/* DESKTOP VERSION */}
+function PreviewStrip({
+  careers,
+  current,
+  setCurrent,
+}: {
+  careers: TrendingCareer[];
+  current: number;
+  setCurrent: (index: number) => void;
+}) {
+  return (
+    <div className="hero-thumbnail-carousel absolute bottom-5 left-5 right-5 z-30 flex items-center gap-2 overflow-x-auto pb-1 md:bottom-10 md:left-auto md:right-14 md:gap-4">
+      {careers.map((item, index) => (
+        <button
+          type="button"
+          key={item.id}
+          onClick={() => setCurrent(index)}
+          aria-label={`Show ${item.title || item.name || "career"}`}
+          className={`relative h-12 shrink-0 overflow-hidden rounded-xl border transition-all duration-500 md:h-[68px] ${
+            current === index
+              ? "w-24 scale-105 border-2 border-white shadow-[0_0_30px_rgba(255,255,255,0.3)] md:h-[85px] md:w-[150px]"
+              : "w-20 opacity-60 hover:opacity-100 md:w-[115px]"
+          }`}
+        >
+          <img
+            src={item.hero_image || "/images/default.jpg"}
+            alt={item.title || item.name || "Career"}
+            className="h-full w-full object-cover"
+          />
+          <span className="absolute inset-0 bg-black/30" />
+          <span className="absolute bottom-1 left-2 line-clamp-1 text-left text-[10px] font-semibold text-white md:bottom-2 md:text-xs">
+            {item.title || item.name}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
 
-<div className="hidden md:block">
+export default function TrendingCareerCard({ careers }: { careers: TrendingCareer[] }) {
+  const trendingCareers = careers?.slice(0, 5) || [];
+  const [current, setCurrent] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const [contentInteractive, setContentInteractive] = useState(true);
+  const prefersReducedMotion = useReducedMotion();
+  const collapseDistanceRef = useRef(1);
+  const { scrollY } = useScroll();
+  const rawProgress = useTransform(scrollY, (value) => {
+    const distance = collapseDistanceRef.current;
+    return Math.min(1, Math.max(0, value / distance));
+  });
+  const progress = useSpring(rawProgress, { stiffness: 180, damping: 32, mass: 0.35 });
+  const heroHeight = useTransform(
+    progress,
+    [0, 1],
+    [isMobile ? HERO_COLLAPSE_CONFIG.mobile.initialHeight : HERO_COLLAPSE_CONFIG.desktop.initialHeight,
+      isMobile ? HERO_COLLAPSE_CONFIG.mobile.minHeight : HERO_COLLAPSE_CONFIG.desktop.minHeight],
+  );
+  const backgroundScale = useTransform(progress, [0, 1], [1, HERO_COLLAPSE_CONFIG.maxBackgroundScale]);
+  const backgroundY = useTransform(progress, [0, 1], ["0%", HERO_COLLAPSE_CONFIG.backgroundParallax]);
+  const titleOpacity = useTransform(progress, HERO_COLLAPSE_CONFIG.titleFade, [1, 0]);
+  const titleY = useTransform(progress, [0, 0.5], ["0px", HERO_COLLAPSE_CONFIG.titleTravel]);
+  const descriptionOpacity = useTransform(progress, HERO_COLLAPSE_CONFIG.descriptionFade, [1, 0.4]);
+  const overlayOpacity = useTransform(progress, [0, 1], [0.28, 0.5]);
 
-  <div className="relative h-[120vh]">
+  useEffect(() => {
+    const updateViewport = () => {
+      const mobile = window.matchMedia("(max-width: 639px)").matches;
+      setIsMobile(mobile);
+      collapseDistanceRef.current =
+        window.innerHeight *
+        (mobile
+          ? HERO_COLLAPSE_CONFIG.mobile.collapseDistance
+          : HERO_COLLAPSE_CONFIG.desktop.collapseDistance);
+    };
 
-  <div
-    className="
-    sticky
-    top-0
+    updateViewport();
+    window.addEventListener("resize", updateViewport, { passive: true });
+    return () => window.removeEventListener("resize", updateViewport);
+  }, []);
 
-    w-full
-    h-screen
+  useMotionValueEvent(descriptionOpacity, "change", (value) => {
+    const nextInteractive = value > 0.05;
+    setContentInteractive((previous) => (previous === nextInteractive ? previous : nextInteractive));
+  });
 
-    overflow-hidden
+  useEffect(() => {
+    if (trendingCareers.length === 0 || prefersReducedMotion) return;
 
-    bg-black
-    "
-  >
+    const interval = setInterval(() => {
+      setCurrent((previous) => (previous === trendingCareers.length - 1 ? 0 : previous + 1));
+    }, 5000);
 
-    {/* BACKGROUND IMAGE */}
+    return () => clearInterval(interval);
+  }, [prefersReducedMotion, trendingCareers.length]);
 
-    <img
-      src={
-        career.hero_image ||
-        "/images/trending-ai.jpg"
-      }
-      alt={
-        career.title ||
-        "Career"
-      }
-      className="
-      absolute
-      inset-0
+  if (trendingCareers.length === 0) return null;
 
-      w-full
-      h-full
+  const career = trendingCareers[current];
+  const reducedMotion = prefersReducedMotion === true;
+  const spacerHeight = isMobile ? "h-[132svh]" : "h-[140svh]";
+  const overlapMargin = isMobile ? "-mb-[62svh]" : "-mb-[55svh]";
 
-      object-cover
-
-      scale-[1.03]
-
-      transition-all
-      duration-700
-      "
-    />
-
-    {/* DARK OVERLAY */}
-
-    <div
-      className="
-      absolute
-      inset-0
-
-      bg-gradient-to-r
-      from-black
-      via-black/55
-      to-black/10
-      "
-    />
-
-    {/* EXTRA DEPTH */}
-
-    <div
-      className="
-      absolute
-      inset-0
-
-      bg-gradient-to-t
-      from-[#030014]
-      via-transparent
-      to-black/20
-      "
-    />
-
-    {/* CONTENT */}
-
-    <motion.div
-  key={career.id}
-  initial={{
-    opacity: 0,
-    y: 40,
-  }}
-  animate={{
-    opacity: 1,
-    y: 0,
-  }}
-  transition={{
-    duration: 0.7,
-    ease: "easeOut",
-  }}
-  className="
-  absolute
-
-  left-20
-  top-[20%]
-
-  // -translate-y-1/2
-
-  z-20
-
-  max-w-[620px]
-  "
->
-
-  <motion.p
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.1 }}
-    className="
-    text-fuchsia-400
-    text-lg
-    font-semibold
-    mb-4
-    "
-  >
-    Trending Career
-  </motion.p>
-
-  <motion.h1
-    initial={{ opacity: 0, y: 30 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.2 }}
-    className="
-    text-[5.5rem]
-
-    leading-[0.9]
-
-    font-black
-
-    tracking-[-0.08em]
-
-    text-white
-    "
-  >
-
-    {career.title ||
-      career.name}
-
-  </motion.h1>
-
-  <motion.p
-    initial={{ opacity: 0, y: 30 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.3 }}
-    className="
-    mt-7
-
-    text-zinc-300
-
-    text-[1.2rem]
-
-    leading-relaxed
-    "
-  >
-
-    {career.description ||
-      career.short_description ||
-      "Explore futuristic opportunities."}
-
-  </motion.p>
-
-  {/* TAGS */}
-
-  <motion.div
-    initial={{ opacity: 0, y: 25 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.4 }}
-    className="flex gap-4 flex-wrap mt-8"
-  >
-
-    {[
-      "Future Ready",
-      "High Demand",
-      "Remote Friendly",
-    ].map((tag) => (
-
+  return (
+    <section
+      className={`relative z-10 w-full ${reducedMotion ? "py-4 md:py-8" : `${spacerHeight} ${overlapMargin}`}`}
+      aria-label="Trending careers"
+    >
       <div
-        key={tag}
-        className="
-        px-5 py-3
-
-        rounded-full
-
-        bg-white/10
-
-        border border-white/10
-
-        backdrop-blur-xl
-
-        text-white
-
-        text-sm
-        "
+        className={
+          reducedMotion
+            ? "relative h-[42svh] min-h-[360px]"
+            : "sticky top-0 z-0 flex h-screen min-h-[560px] items-start"
+        }
       >
-
-        {tag}
-
-      </div>
-
-    ))}
-
-  </motion.div>
-
-  {/* TRENDING */}
-
-  <motion.div
-    initial={{ opacity: 0, y: 25 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.5 }}
-    className="
-    mt-8
-
-    flex
-    items-center
-
-    gap-3
-
-    text-fuchsia-400
-    "
-  >
-
-    <TrendingUp size={24} />
-
-    <span className="text-lg">
-
-      {career.students ||
-        "24.5K students interested"}
-
-    </span>
-
-  </motion.div>
-
-  {/* BUTTONS */}
-
-  <motion.div
-    initial={{ opacity: 0, y: 25 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.6 }}
-    className="
-    flex
-    items-center
-
-    gap-5
-
-    mt-10
-    "
-  >
-
-    <Link
-      href={`/career/${career.id}`}
-      className="
-      px-10
-      py-4
-
-      rounded-2xl
-
-      bg-gradient-to-r
-      from-fuchsia-500
-      to-purple-600
-
-      text-white
-
-      font-bold
-
-      text-lg
-
-      hover:scale-105
-
-      transition-all
-      duration-300
-      "
-    >
-
-      Explore Career â†’
-
-    </Link>
-
-    <button
-      className="
-      w-16
-      h-16
-
-      rounded-2xl
-
-      bg-white/10
-
-      backdrop-blur-xl
-
-      border border-white/10
-
-      text-2xl
-
-      hover:bg-white/20
-      hover:scale-105
-
-      transition-all
-      duration-300
-      "
-    >
-
-      â™¡
-
-    </button>
-
-  </motion.div>
-
-</motion.div>
-
-    {/* PREVIEW STRIP */}
-
-    <div
-      className="
-      absolute
-
-      right-14
-      bottom-24
-
-      flex
-      items-center
-
-      gap-4
-
-      z-30
-      "
-    >
-
-      {trendingCareers.map(
-        (
-          item: any,
-          index: number
-        ) => (
+        <motion.div
+          className="relative w-full overflow-hidden bg-black"
+          style={reducedMotion ? undefined : { height: heroHeight }}
+        >
+          <motion.img
+            src={career.hero_image || "/images/trending-ai.jpg"}
+            alt={career.title || career.name || "Career"}
+            className="absolute inset-0 h-full w-full object-cover will-change-transform"
+            style={reducedMotion ? undefined : { scale: backgroundScale, y: backgroundY }}
+          />
+          <motion.div className="absolute inset-0 bg-gradient-to-r from-black via-black/55 to-black/10" style={reducedMotion ? undefined : { opacity: overlayOpacity }} />
+          <motion.div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/20" style={reducedMotion ? undefined : { opacity: overlayOpacity }} />
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black to-transparent" />
 
           <div
-            key={index}
-            onClick={() =>
-              setCurrent(index)
-            }
-            className={`
-            relative
-
-            overflow-hidden
-
-            cursor-pointer
-
-            rounded-2xl
-
-            transition-all
-            duration-500
-
-            ${
-              current === index
-                ? "w-[150px] h-[85px] scale-110 border-2 border-white shadow-[0_0_40px_rgba(255,255,255,0.35)]"
-                : "w-[115px] h-[68px] opacity-60 hover:opacity-100"
-            }
-            `}
+            className={`absolute inset-x-5 bottom-20 md:left-20 md:right-14 md:bottom-10 ${
+              contentInteractive ? "pointer-events-auto" : "pointer-events-none"
+            }`}
           >
-
-            <img
-              src={
-                item.hero_image ||
-                "/images/default.jpg"
-              }
-              alt={
-                item.title
-              }
-              className="
-              w-full
-              h-full
-
-              object-cover
-              "
+            <HeroContent
+              career={career}
+              titleOpacity={reducedMotion ? undefined : titleOpacity}
+              titleY={reducedMotion ? undefined : titleY}
+              descriptionOpacity={reducedMotion ? undefined : descriptionOpacity}
             />
-
-            <div
-              className="
-              absolute
-              inset-0
-
-              bg-black/30
-              "
-            />
-
-            <p
-              className="
-              absolute
-
-              bottom-2
-              left-2
-
-              text-xs
-
-              font-semibold
-
-              text-white
-              "
-            >
-
-              {item.title}
-
-            </p>
-
           </div>
 
-        )
-
-      )}
-
-    </div>
-
-  </div>
-</div>
-</div>
-
+          <PreviewStrip careers={trendingCareers} current={current} setCurrent={setCurrent} />
+        </motion.div>
+      </div>
     </section>
-
   );
-
 }

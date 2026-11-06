@@ -33,7 +33,7 @@ export default async function EditExamPage({ params }: PageProps) {
           href="/admin/exams"
           className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition mb-8 text-sm"
         >
-          ΓåÉ Back to Exams
+          Γ�� Back to Exams
         </Link>
 
         <p className="uppercase tracking-[0.4em] text-cyan-400 text-xs mb-4">

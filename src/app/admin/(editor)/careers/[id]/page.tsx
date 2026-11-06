@@ -57,7 +57,7 @@ export default async function EditCareerPage({ params }: PageProps) {
       .eq("career_slug", career.slug),
   ]);
 
-  /* MERGE DATA ΓÇö note: future_roles key must match what AdminCareerForm reads */
+  /* MERGE DATA Γ�� note: future_roles key must match what AdminCareerForm reads */
   const careerWithData = {
     ...career,
     career_insights: insights || [],

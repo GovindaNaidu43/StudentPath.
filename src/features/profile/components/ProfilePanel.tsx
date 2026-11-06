@@ -278,7 +278,7 @@ export default function ProfilePanel({
                   font-bold
                   "
                 >
-                  Future AI Engineer ðŸš€
+                  Future AI Engineer 🚀
                 </h3>
 
                 <p
@@ -342,7 +342,7 @@ export default function ProfilePanel({
                   mt-3
                   "
                 >
-                  Monday â€¢ Punjab, India
+                  Monday • Punjab, India
                 </p>
 
               </div>

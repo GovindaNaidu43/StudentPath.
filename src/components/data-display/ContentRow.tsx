@@ -195,7 +195,7 @@ export default function ContentRow({
                 z-20
                 "
               >
-                â™¡
+                ♡
               </div>
 
               {/* CONTENT */}
@@ -462,13 +462,13 @@ duration-300
         >
 
           <span>2026</span>
-          <span>â€¢</span>
+          <span>•</span>
 
           <span>
             {item.category}
           </span>
 
-          <span>â€¢</span>
+          <span>•</span>
 
           <span>
             {item.demand}
@@ -536,7 +536,7 @@ duration-300
             "
           >
 
-            Explore Career â†’
+            Explore Career →
 
           </button>
 
@@ -570,7 +570,7 @@ duration-300
             "
           >
 
-            â™¡
+            ♡
 
           </button>
 

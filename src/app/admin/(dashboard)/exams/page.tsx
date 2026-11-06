@@ -54,7 +54,7 @@ export default async function AdminExamsPage({
               />
               {q && (
                 <Link href="/admin/exams" className="text-zinc-500 hover:text-white transition text-xs">
-                  Clear âœ•
+                  Clear ✕
                 </Link>
               )}
             </div>
@@ -131,7 +131,7 @@ export default async function AdminExamsPage({
                       )}
                     </div>
 
-                    {/* ACTIONS â€” no onClick in server component */}
+                    {/* ACTIONS — no onClick in server component */}
                     <div className="flex gap-3 flex-wrap">
                       <Link
                         href={`/admin/exams/${exam.id}`}
@@ -146,11 +146,11 @@ export default async function AdminExamsPage({
                           target="_blank"
                           className="px-5 py-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition text-sm"
                         >
-                          Visit â†—
+                          Visit ↗
                         </Link>
                       )}
 
-                      {/* DELETE â€” client component handles onClick + confirm */}
+                      {/* DELETE — client component handles onClick + confirm */}
                       <DeleteExamButton
                         id={String(exam.id)}
                         title={exam.title}
@@ -163,7 +163,7 @@ export default async function AdminExamsPage({
           </div>
         ) : !error ? (
           <div className="flex flex-col items-center justify-center py-32 text-center">
-            <div className="text-5xl mb-6">ðŸ“</div>
+            <div className="text-5xl mb-6">📝</div>
             <h3 className="text-2xl font-black mb-3">
               {q ? "No exams found" : "No exams yet"}
             </h3>

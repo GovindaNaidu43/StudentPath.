@@ -500,7 +500,7 @@ export default function CareerJourneyRoad({
             duration-300
             "
           >
-            Guide My Path â†’
+            Guide My Path →
           </a>
 
         </div>

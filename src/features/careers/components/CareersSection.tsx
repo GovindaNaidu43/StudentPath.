@@ -1,4 +1,14 @@
-import ContentRow from "@/components/data-display/ContentRow";
+import HotstarContentRow from "@/components/data-display/HotstarContentRow";
+
+type Career = {
+  id: number;
+  slug: string;
+  title: string;
+  description?: string;
+  category?: string;
+  demand?: string;
+  hero_image?: string;
+};
 
 export default function CareersSection({
   technologyCareers,
@@ -7,7 +17,14 @@ export default function CareersSection({
   spaceCareers,
   businessCareers,
   biotechCareers,
-}: any) {
+}: {
+  technologyCareers: Career[];
+  engineeringCareers: Career[];
+  designCareers: Career[];
+  spaceCareers: Career[];
+  businessCareers: Career[];
+  biotechCareers: Career[];
+}) {
 
   return (
 
@@ -26,37 +43,37 @@ export default function CareersSection({
       "
     >
 
-      <ContentRow
+      <HotstarContentRow
         category="Technology & AI"
         items={technologyCareers}
         type="career"
       />
 
-      <ContentRow
+      <HotstarContentRow
         category="Engineering & Robotics"
         items={engineeringCareers}
         type="career"
       />
 
-      <ContentRow
+      <HotstarContentRow
         category="Design & Creative"
         items={designCareers}
         type="career"
       />
 
-      <ContentRow
+      <HotstarContentRow
         category="Space & Research"
         items={spaceCareers}
         type="career"
       />
 
-      <ContentRow
+      <HotstarContentRow
         category="Business & Management"
         items={businessCareers}
         type="career"
       />
 
-      <ContentRow
+      <HotstarContentRow
         category="Health & Biotech"
         items={biotechCareers}
         type="career"

@@ -171,7 +171,7 @@ export default function DeleteCareerButton({
                   disabled:opacity-50 disabled:cursor-not-allowed
                 "
               >
-                {isPending ? "Deletingâ€¦" : "Delete Career"}
+                {isPending ? "Deleting…" : "Delete Career"}
               </button>
             </div>
           </div>
