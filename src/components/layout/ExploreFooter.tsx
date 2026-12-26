@@ -1,9 +1,16 @@
 import Link from "next/link";
-export default function ExploreFooter() {
+export default function ExploreFooter({ googleTheme = false }: { googleTheme?: boolean }) {
   return (
-    <footer className="relative mt-28 border-t border-white/10 bg-gradient-to-b from-[#06060d] via-[#09031a] to-black text-white">
+    <footer className={`explore-footer relative mt-28 border-t border-white/10 text-white ${googleTheme ? "explore-google-footer bg-[#0B0B0D]" : "bg-gradient-to-b from-[#06060d] via-[#09031a] to-black"}`}>
       {/* VIBRANT TOP GLOW LINE */}
-      <div className="h-1 w-full bg-gradient-to-r from-fuchsia-500 via-purple-500 via-pink-500 to-cyan-400 shadow-[0_0_20px_rgba(217,70,239,0.6)]" />
+      {googleTheme ? (
+        <div className="g-assistant-line-wrap h-1">
+          <div className="g-assistant-glow" />
+          <div className="g-assistant-core h-full w-full" />
+        </div>
+      ) : (
+        <div className="h-1 w-full bg-gradient-to-r from-fuchsia-500 via-purple-500 via-pink-500 to-cyan-400 shadow-[0_0_20px_rgba(217,70,239,0.6)]" />
+      )}
 
       <div className="max-w-7xl mx-auto px-8 pt-20 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 mb-16">

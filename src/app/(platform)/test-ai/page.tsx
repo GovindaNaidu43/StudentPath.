@@ -19,7 +19,12 @@ export default function TestAI() {
             "application/json",
         },
         body: JSON.stringify({
-          message: input,
+          messages: [
+            {
+              role: "user",
+              content: input,
+            },
+          ],
         }),
       }
     );

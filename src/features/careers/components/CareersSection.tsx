@@ -6,6 +6,7 @@ type Career = {
   title: string;
   description?: string;
   category?: string;
+  salary?: string | null;
   demand?: string;
   hero_image?: string;
 };

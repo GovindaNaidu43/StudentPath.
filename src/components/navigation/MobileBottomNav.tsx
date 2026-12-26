@@ -14,7 +14,7 @@ import {
   useState,
 } from "react";
 
-export default function MobileBottomNav() {
+export default function MobileBottomNav({ googleTheme = false }: { googleTheme?: boolean }) {
 
   const pathname = usePathname();
 
@@ -128,25 +128,24 @@ export default function MobileBottomNav() {
       {/* GLOW */}
 
       <div
-        className="
+        className={`
         absolute
         inset-0
 
         rounded-[34px]
 
-        bg-gradient-to-r
-        from-fuchsia-500/20
-        via-purple-500/20
-        to-cyan-500/20
+        ${googleTheme
+          ? "g-mobile-nav-glow"
+          : "bg-gradient-to-r from-fuchsia-500/20 via-purple-500/20 to-cyan-500/20"}
 
         blur-2xl
-        "
+        `}
       />
 
       {/* NAVBAR */}
 
       <div
-        className="
+        className={`
         relative
 
         overflow-hidden
@@ -155,7 +154,7 @@ export default function MobileBottomNav() {
 
         border border-white/10
 
-        bg-white/[0.08]
+        ${googleTheme ? "bg-[#0B0B0D]" : "bg-white/[0.08]"}
 
         backdrop-blur-3xl
 
@@ -167,7 +166,7 @@ export default function MobileBottomNav() {
         flex
         items-center
         justify-between
-        "
+        `}
       >
 
         {/* TOP LIGHT */}
@@ -223,23 +222,22 @@ export default function MobileBottomNav() {
               {active && (
 
                 <div
-                  className="
+                  className={`
                   absolute
 
                   inset-0
 
                   rounded-[24px]
 
-                  bg-gradient-to-r
-                  from-fuchsia-500/20
-                  via-purple-500/20
-                  to-cyan-500/20
+                  ${googleTheme
+                    ? "g-mobile-nav-active"
+                    : "bg-gradient-to-r from-fuchsia-500/20 via-purple-500/20 to-cyan-500/20"}
 
                   border
-                  border-fuchsia-400/20
+                  ${googleTheme ? "border-[#4285F4]/30" : "border-fuchsia-400/20"}
 
-                  shadow-[0_0_30px_rgba(217,70,239,0.25)]
-                  "
+                  ${googleTheme ? "" : "shadow-[0_0_30px_rgba(217,70,239,0.25)]"}
+                  `}
                 />
 
               )}
@@ -256,7 +254,7 @@ export default function MobileBottomNav() {
 
                 ${
                   active
-                    ? "text-fuchsia-400 scale-110"
+                    ? googleTheme ? "text-[#4285F4] scale-110" : "text-fuchsia-400 scale-110"
                     : "text-zinc-400"
                 }
                 `}

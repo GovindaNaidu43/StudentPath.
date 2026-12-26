@@ -2,7 +2,7 @@
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/auth/authorization";
-import { idValue, jsonArrayValue, textValue } from "@/lib/server-validation";
+import { careerRecordArrayValue, idValue, textValue } from "@/lib/server-validation";
 import {
   deleteCareer as deleteCareerWorkflow,
   updateCareer as updateCareerWorkflow,
@@ -82,11 +82,11 @@ export async function updateCareer(formData: FormData) {
     hero_video,
     primary_color,
     secondary_color,
-    insights: jsonArrayValue(formData.get("insights"), "insights") as CareerUpdateInput["insights"],
-    whyExists: jsonArrayValue(formData.get("whyExists"), "whyExists") as CareerUpdateInput["whyExists"],
-    scenes: jsonArrayValue(formData.get("scenes"), "scenes") as CareerUpdateInput["scenes"],
-    pathSteps: jsonArrayValue(formData.get("pathSteps"), "pathSteps") as CareerUpdateInput["pathSteps"],
-    futureRoles: jsonArrayValue(formData.get("future_roles"), "future_roles") as CareerUpdateInput["futureRoles"],
+    insights: careerRecordArrayValue(formData.get("insights"), "insights", ["small_heading", "title", "short_description", "deep_details"]) as CareerUpdateInput["insights"],
+    whyExists: careerRecordArrayValue(formData.get("whyExists"), "whyExists", ["heading", "content"]) as CareerUpdateInput["whyExists"],
+    scenes: careerRecordArrayValue(formData.get("scenes"), "scenes", ["title", "description", "image_url"]) as CareerUpdateInput["scenes"],
+    pathSteps: careerRecordArrayValue(formData.get("pathSteps"), "pathSteps", ["heading", "percentage", "short_description"]) as CareerUpdateInput["pathSteps"],
+    futureRoles: careerRecordArrayValue(formData.get("future_roles"), "future_roles", ["role_name", "short_description", "image_url"]) as CareerUpdateInput["futureRoles"],
   };
 
   await updateCareerWorkflow(supabase, input);
@@ -166,6 +166,13 @@ export async function updateExam(formData: FormData) {
   const exam_date = textValue(formData.get("exam_date"), "exam_date", 100);
   const registration_link = textValue(formData.get("registration_link"), "registration_link", 2000);
   const official_website = textValue(formData.get("official_website"), "official_website", 2000);
+  for (const [field, value] of [["registration_link", registration_link], ["official_website", official_website]] as const) {
+    if (value) {
+      let url: URL;
+      try { url = new URL(value); } catch { throw new Error(`Invalid ${field}`); }
+      if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error(`Invalid ${field}`);
+    }
+  }
   const eligibility = textValue(formData.get("eligibility"), "eligibility", 5000);
   const difficulty = textValue(formData.get("difficulty"), "difficulty", 100);
 

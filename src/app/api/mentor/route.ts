@@ -1,14 +1,20 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
-
-const genAI = new GoogleGenerativeAI(
-process.env.GEMINI_API_KEY!
-);
+import { AuthorizationError, requireAuthenticatedUser } from "@/lib/auth/authorization";
 
 export async function POST(
 req: Request
 ) {
 
 try {
+
+await requireAuthenticatedUser();
+
+const apiKey = process.env.GEMINI_API_KEY;
+if (!apiKey) {
+  return Response.json({ error: "AI mentor is temporarily unavailable." }, { status: 503 });
+}
+
+const genAI = new GoogleGenerativeAI(apiKey);
 
 const body: unknown = await req.json();
 if (!body || typeof body !== "object" || !("messages" in body)) {
@@ -98,6 +104,10 @@ return Response.json({
 });
 
 } catch (error) {
+
+if (error instanceof AuthorizationError) {
+  return Response.json({ error: error.message }, { status: error.status });
+}
 
 console.error(
   "Mentor Error:",

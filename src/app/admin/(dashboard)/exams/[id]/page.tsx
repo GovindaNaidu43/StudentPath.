@@ -1,4 +1,5 @@
-import { supabase } from "@/lib/supabase/client";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/auth/authorization";
 import { updateExam } from "@/app/admin/actions";
 import Link from "next/link";
 
@@ -7,7 +8,9 @@ type PageProps = {
 };
 
 export default async function EditExamPage({ params }: PageProps) {
+  await requireAdmin();
   const { id } = await params;
+  const supabase = await createSupabaseServerClient();
 
   const { data: exam, error } = await supabase
     .from("exams")

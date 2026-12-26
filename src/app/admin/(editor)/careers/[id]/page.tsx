@@ -1,4 +1,5 @@
-import { supabase } from "@/lib/supabase/client";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/auth/authorization";
 import AdminCareerForm from "@/features/careers/admin/AdminCareerForm";
 
 type PageProps = {
@@ -6,7 +7,9 @@ type PageProps = {
 };
 
 export default async function EditCareerPage({ params }: PageProps) {
+  await requireAdmin();
   const { id } = await params;
+  const supabase = await createSupabaseServerClient();
 
   /* FETCH CAREER */
   const { data: career, error } = await supabase

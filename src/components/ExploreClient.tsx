@@ -1,115 +1,88 @@
 "use client";
 
-import { useState } from "react";
-import ExploreSidebar, { type SearchItem } from "@/components/navigation/ExploreSidebar";
-import CareerSection from "@/features/careers/components/CareersSection";
-import ExamsSection from "@/features/exams/components/ExamsSection";
-
-type Career = {
-  id: number;
-  title: string;
-  slug: string;
-  description?: string;
-  category?: string;
-  salary?: string;
-  demand?: string;
-  hero_image?: string;
-};
-
-type Exam = {
-  id: number;
-  title: string;
-  slug: string;
-  description?: string;
-  category?: string;
-  difficulty?: string;
-  exam_date?: string;
-};
+import { useMemo, useRef } from "react";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
+import ExploreCarouselRow from "@/components/explore/ExploreCarouselRow";
+import type { ExploreCareer, ExploreExam } from "@/components/explore/types";
+import ExploreSideRail from "@/components/navigation/ExploreSideRail";
+import ExploreHeroBillboard from "@/features/careers/components/ExploreHeroBillboard";
 
 type Props = {
-  technologyCareers: Career[];
-  engineeringCareers: Career[];
-  designCareers: Career[];
-  spaceCareers: Career[];
-  businessCareers: Career[];
-  biotechCareers: Career[];
-  exams: Exam[];
+  careers: ExploreCareer[];
+  exams: ExploreExam[];
 };
 
-type Section = "careers" | "exams" | "colleges" | "skills";
+const careerCategories = [
+  "Technology & AI",
+  "Engineering & Robotics",
+  "Design & Creative",
+  "Space & Research",
+  "Business & Management",
+  "Health & Biotech",
+];
+const examCategories = ["Engineering Entrance", "Medical Entrance", "Government Exams"];
 
-export default function ExploreClient({
-  technologyCareers,
-  engineeringCareers,
-  designCareers,
-  spaceCareers,
-  businessCareers,
-  biotechCareers,
-  exams,
-}: Props) {
-  const [activeSection, setActiveSection] = useState<Section>("careers");
-  const [search, setSearch] = useState("");
-
-  const allItems: SearchItem[] = [
-    ...technologyCareers,
-    ...engineeringCareers,
-    ...designCareers,
-    ...spaceCareers,
-    ...businessCareers,
-    ...biotechCareers,
-  ].map((career) => ({
-    id: career.id,
-    title: career.title,
-    slug: career.slug,
-    type: "career",
-  }));
-
-  allItems.push(
-    ...exams.map((exam) => ({
-      id: exam.id,
-      title: exam.title,
-      slug: exam.slug,
-      type: "exam" as const,
-    }))
+export default function ExploreClient({ careers, exams }: Props) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const careerRows = useMemo(
+    () => careerCategories.map((category) => ({
+      category,
+      items: careers.filter((career) => career.category === category),
+    })),
+    [careers],
   );
-
-  const filteredResults = search.trim()
-    ? allItems.filter((item) => item.title.toLowerCase().includes(search.toLowerCase()))
-    : [];
+  const examRows = useMemo(
+    () => examCategories.map((category) => ({
+      category,
+      items: exams.filter((exam) => exam.category === category),
+    })),
+    [exams],
+  );
 
   return (
     <>
-      <ExploreSidebar
-        activeSection={activeSection}
-        setActiveSection={setActiveSection}
-        search={search}
-        setSearch={setSearch}
-        filteredResults={filteredResults}
+      <ExploreSideRail careers={careers} exams={exams} />
+      <motion.div
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[#4285F4] via-[#34A853] via-[#FBBC04] to-[#EA4335]"
+        style={reducedMotion ? { scaleX: 0 } : { scaleX: scrollYProgress }}
       />
-
-      <div className="relative z-10 animate-in fade-in duration-500">
-        {activeSection === "careers" && (
-          <CareerSection
-            technologyCareers={technologyCareers}
-            engineeringCareers={engineeringCareers}
-            designCareers={designCareers}
-            spaceCareers={spaceCareers}
-            businessCareers={businessCareers}
-            biotechCareers={biotechCareers}
-          />
-        )}
-
-        {activeSection === "exams" && <ExamsSection exams={exams} />}
-
-        {(activeSection === "colleges" || activeSection === "skills") && (
-          <div className="px-6 py-24 text-center md:px-10">
-            <h1 className="text-4xl font-black tracking-tight text-white md:text-6xl">
-              {activeSection === "colleges" ? "Colleges" : "Skills"}
-            </h1>
-            <p className="mt-4 text-zinc-500">This discovery shelf is coming soon.</p>
+      <section ref={sectionRef} className="explore-stream-section relative isolate overflow-x-clip bg-black">
+        <ExploreHeroBillboard careers={careers} />
+        <div className="explore-curtain relative z-10 bg-gradient-to-b from-transparent via-black/85 via-[80px] to-black pt-2">
+          <div className="mx-auto w-full md:pl-[76px]">
+            <div id="careers">
+              {careerRows.map(({ category, items }) => (
+                <ExploreCarouselRow
+                  key={category}
+                  title={category}
+                  items={items}
+                  variant="portrait"
+                />
+              ))}
+            </div>
+            {careers.length > 0 && (
+              <ExploreCarouselRow
+                title="Top 10 Careers"
+                items={careers.slice(0, 10)}
+                variant="ranked"
+              />
+            )}
+            <div id="exams">
+              {examRows.map(({ category, items }) => (
+                <ExploreCarouselRow
+                  key={category}
+                  title={category}
+                  items={items}
+                  variant="landscape"
+                />
+              ))}
+            </div>
           </div>
-        )}
-      </div>
+        </div>
+      </section>
     </>
   );
 }

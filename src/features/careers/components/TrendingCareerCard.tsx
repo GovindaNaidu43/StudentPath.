@@ -60,7 +60,7 @@ function HeroContent({
         style={titleOpacity && titleY ? { opacity: titleOpacity, y: titleY } : undefined}
         className="max-w-[680px]"
       >
-        <p className="mb-3 text-sm font-semibold text-fuchsia-400 md:mb-4 md:text-lg">Trending Career</p>
+        <p className="mb-3 text-sm font-semibold text-zinc-400 md:mb-4 md:text-lg">Trending Career</p>
         <h1 className="text-[clamp(2.7rem,8vw,5.5rem)] font-black leading-[0.9] tracking-[-0.08em] text-white">
           {career.title || career.name}
         </h1>
@@ -83,7 +83,7 @@ function HeroContent({
             </span>
           ))}
         </div>
-        <div className="mt-6 flex items-center gap-3 text-sm text-fuchsia-400 md:mt-8 md:text-lg">
+        <div className="mt-6 flex items-center gap-3 text-sm text-zinc-400 md:mt-8 md:text-lg">
           <TrendingUp size={20} />
           <span>{career.students || "24.5K students interested"}</span>
         </div>
@@ -92,7 +92,7 @@ function HeroContent({
       <div className="mt-7 flex items-center gap-4 md:mt-10">
         <Link
           href={`/career/${career.id}`}
-          className="rounded-2xl bg-gradient-to-r from-fuchsia-500 to-purple-600 px-6 py-3 text-sm font-bold text-white transition-transform duration-300 hover:scale-105 md:px-10 md:py-4 md:text-lg"
+          className="g-focus-ring g-btn-sheen rounded-2xl bg-[#0B0B0D] px-6 py-3 text-sm font-bold text-white transition-transform duration-300 hover:scale-105 md:px-10 md:py-4 md:text-lg"
         >
           Explore Career →
         </Link>

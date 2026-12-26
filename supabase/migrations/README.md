@@ -1,9 +1,17 @@
-# Migration Baseline Boundary
+# Migration Boundary
 
-No executable migration is included for Phase 2A.
+Two approval-gated security migrations are present:
 
-The live project has no recorded migration history, and the repository does not contain a complete verified SQL schema dump. Generating `CREATE TABLE`, constraint, index, function, trigger, RLS, or Storage policy statements from the available evidence would invent database state.
+- `202612260001_profiles_role_security.sql`
+- `202612260002_career_media_storage_security.sql`
 
-This directory exists so a later, explicitly approved database-foundation phase can add a baseline migration after a complete live schema export is captured.
+They are implementation drafts for review, not executable live changes. The live project has no captured migration history or complete SQL schema dump, so profile and Storage state must be exported and verified before execution.
 
-**Do not run generated SQL against the live project until the complete baseline has been reviewed.**
+**Do not run these migrations against the live project until explicitly approved.**
+
+## Migration safety boundary
+
+- The profile migration verifies required `profiles.id` and `profiles.role` columns before applying RLS and privilege changes.
+- The migration does not assume or create a role-management function.
+- The Storage migration preserves public read access and removes existing career-media mutation policies before recreating admin-only policies.
+- Existing policies and account dependencies must be exported and reviewed before either migration is applied.

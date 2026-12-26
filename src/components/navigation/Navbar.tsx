@@ -60,8 +60,7 @@ export default function Navbar() {
   /* LOGOUT */
 
   async function handleLogout() {
-    await supabaseAuth.auth.signOut();
-
+    await fetch("/api/auth/logout", { method: "POST" });
     window.location.href = "/";
   }
 

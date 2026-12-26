@@ -21,7 +21,18 @@ export default function AuthPage() {
   /*
    * Stores authentication errors and messages.
    */
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() => {
+    if (typeof window === "undefined") return "";
+    const code = new URLSearchParams(window.location.search).get("error");
+    const messages: Record<string, string> = {
+      auth_required: "Please sign in to continue.",
+      admin_required: "Administrator access is required.",
+      callback_failed: "We could not complete sign-in. Please try again.",
+      profile_missing: "Your profile is not available yet. Please contact support.",
+      profile_error: "We could not verify your profile. Please try again.",
+    };
+    return code && messages[code] ? messages[code] : "";
+  });
 
   /*
    * Stores all form values.
@@ -38,6 +49,18 @@ export default function AuthPage() {
   async function handleAuth(e: React.FormEvent) {
     e.preventDefault();
 
+    const email = formData.email.trim().toLowerCase();
+    const password = formData.password;
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError("Enter a valid email address.");
+      return;
+    }
+    if (mode === "signup" && password.length < 8) {
+      setError("Password must be at least 8 characters.");
+      return;
+    }
+
     try {
       setLoading(true);
       setError("");
@@ -53,8 +76,8 @@ export default function AuthPage() {
          */
         const { error: loginError } =
           await supabaseAuth.auth.signInWithPassword({
-            email: formData.email,
-            password: formData.password,
+            email,
+            password,
           });
 
         if (loginError) {
@@ -136,9 +159,9 @@ export default function AuthPage() {
         data,
         error: signupError,
       } = await supabaseAuth.auth.signUp({
-        email: formData.email,
+        email,
 
-        password: formData.password,
+        password,
 
         options: {
           /*
@@ -520,6 +543,12 @@ export default function AuthPage() {
                     shadow-[0_0_40px_rgba(139,92,246,0.08)]
                     "
                   />
+                  <Link
+                    href="/auth/reset-password"
+                    className="mt-3 block text-right text-sm text-zinc-400 hover:text-white"
+                  >
+                    Forgot password?
+                  </Link>
                 </div>
 
                 {/* LOGIN BUTTON */}

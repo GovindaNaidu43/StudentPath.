@@ -133,18 +133,18 @@ export default async function AdminSettingsPage() {
                 {[
                   {
                     label: "SUPABASE_URL",
-                    value: "hiattulermsyqejkgloo.supabase.co",
-                    status: "connected",
+                    value: process.env.NEXT_PUBLIC_SUPABASE_URL ? "Configured" : "Missing",
+                    status: process.env.NEXT_PUBLIC_SUPABASE_URL ? "connected" : "missing",
                   },
                   {
                     label: "SUPABASE_ANON_KEY",
-                    value: "eyJhbGci••••••••••••",
-                    status: "connected",
+                    value: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? "Configured" : "Missing",
+                    status: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? "connected" : "missing",
                   },
                   {
                     label: "GEMINI_API_KEY",
-                    value: "AQ.Ab8RN•••••••••",
-                    status: "configured",
+                    value: process.env.GEMINI_API_KEY ? "Configured" : "Missing",
+                    status: process.env.GEMINI_API_KEY ? "configured" : "missing",
                   },
                 ].map((env) => (
                   <div

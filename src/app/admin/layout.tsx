@@ -1,8 +1,17 @@
-export default function AdminLayout({
+import { requireAdmin } from "@/lib/auth/authorization";
+import { redirect } from "next/navigation";
+
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  try {
+    await requireAdmin();
+  } catch {
+    redirect("/auth?error=admin_required");
+  }
+
   return (
     <div
       className="

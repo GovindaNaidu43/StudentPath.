@@ -1,6 +1,6 @@
 import MobileBottomNav from "@/components/navigation/MobileBottomNav";
 import ExploreFooter from "@/components/layout/ExploreFooter";
-import TrendingHero from "@/features/careers/components/TrendingCareerCard";
+import SmoothScroll from "@/components/ui/SmoothScroll";
 
 import ExploreClient from "@/components/ExploreClient";
 import { getPublicCareers } from "@/features/careers/repository";
@@ -23,13 +23,15 @@ export default async function ExplorePage() {
 
         bg-[#050505]
 
-        text-red-500
+        text-white
 
         flex
         items-center
         justify-center
 
         text-2xl
+
+        explore-google-theme
         "
       >
 
@@ -40,50 +42,6 @@ export default async function ExplorePage() {
     );
 
   }
-
-  /* CATEGORY FILTERS */
-
-  const technologyCareers =
-    careers.filter(
-      (career) =>
-        career.category ===
-        "Technology & AI"
-    );
-
-  const engineeringCareers =
-    careers.filter(
-      (career) =>
-        career.category ===
-        "Engineering & Robotics"
-    );
-
-  const designCareers =
-    careers.filter(
-      (career) =>
-        career.category ===
-        "Design & Creative"
-    );
-
-  const spaceCareers =
-    careers.filter(
-      (career) =>
-        career.category ===
-        "Space & Research"
-    );
-
-  const businessCareers =
-    careers.filter(
-      (career) =>
-        career.category ===
-        "Business & Management"
-    );
-
-  const biotechCareers =
-    careers.filter(
-      (career) =>
-        career.category ===
-        "Health & Biotech"
-    );
 
   return (
 
@@ -97,71 +55,23 @@ export default async function ExplorePage() {
 
         text-white
 
-        overflow-x-hidden
-
         relative
 
-        explore-shell
+        explore-google-theme
         "
       >
 
-        <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_top,rgba(217,70,239,0.1),transparent_34%)]" />
+        <SmoothScroll respectReducedMotion syncWithMotionFrame />
+        <div className="g-page-aura pointer-events-none fixed inset-0" />
 
-        {/* TRENDING HERO */}
-
-        <section
-          className="
-          relative
-          z-10
-
-          pt-0
-
-          mb-10
-          md:mb-0
-          "
-        >
-
-          {/* MOBILE */}
-
-          <div className="px-4 pt-4 md:hidden">
-
-            <TrendingHero
-              careers={careers}
-            />
-
-          </div>
-
-          {/* DESKTOP */}
-
-<div className="hidden md:block pl-8">
-
-  <TrendingHero
-    careers={careers}
-  />
-
-</div>
-
-
-        </section>
-
-        {/* EXPLORE CONTENT */}
-        <ExploreClient
-          technologyCareers={technologyCareers}
-          engineeringCareers={engineeringCareers}
-          designCareers={designCareers}
-          spaceCareers={spaceCareers}
-          businessCareers={businessCareers}
-          biotechCareers={biotechCareers}
-
-          exams={exams}
-        />
+        <ExploreClient careers={careers} exams={exams} />
         
-<ExploreFooter />
+<ExploreFooter googleTheme />
       </main>
 
       {/* MOBILE NAV */}
 
-      <MobileBottomNav />
+      <MobileBottomNav googleTheme />
 
     </>
 

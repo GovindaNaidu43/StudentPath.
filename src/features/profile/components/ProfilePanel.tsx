@@ -23,9 +23,7 @@ export default function ProfilePanel({
 
   async function handleLogout() {
 
-    const { supabaseAuth } = await import("@/lib/auth");
-
-    await supabaseAuth.auth.signOut();
+    await fetch("/api/auth/logout", { method: "POST" });
 
     window.location.href = "/";
 

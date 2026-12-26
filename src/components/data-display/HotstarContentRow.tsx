@@ -12,6 +12,7 @@ type ContentItem = {
   title: string;
   description?: string;
   category?: string;
+  salary?: string | null;
   demand?: string;
   difficulty?: string;
   exam_date?: string;
@@ -141,7 +142,7 @@ export default function HotstarContentRow({ category, items, type = "career" }: 
               }}
             >
               <div
-                className={`group relative aspect-[3/4] w-full transform overflow-visible rounded-lg border border-white/[0.09] bg-[#111] shadow-[0_12px_30px_rgba(0,0,0,0.28)] ${
+                className={`g-glow-ring group relative aspect-[3/4] w-full transform overflow-visible rounded-lg border border-white/[0.09] bg-[#0B0B0D] shadow-[0_12px_30px_rgba(0,0,0,0.28)] ${
                   prefersReducedMotion
                     ? ""
                     : "transition-[transform,box-shadow,border-color] duration-500 ease-out"
@@ -188,6 +189,20 @@ export default function HotstarContentRow({ category, items, type = "career" }: 
                     <p className="mt-1 line-clamp-3 text-[10px] leading-snug text-zinc-300 md:text-xs">
                       {item.description || item.category || (type === "exam" ? "Exam path" : "Career path")}
                     </p>
+                    {type === "career" && (
+                      <div className="mt-2 rounded-md border border-amber-300/20 bg-amber-300/[0.08] px-2 py-1.5">
+                        <p className="text-[8px] font-semibold uppercase tracking-[0.16em] text-amber-200/70 md:text-[9px]">
+                          Salary
+                        </p>
+                        <p className="mt-0.5 line-clamp-1 text-[10px] font-semibold text-amber-100 md:text-xs">
+                          {item.salary?.trim() || (
+                            <span className="font-normal text-zinc-400">
+                              Salary information unavailable
+                            </span>
+                          )}
+                        </p>
+                      </div>
+                    )}
                     <p className="mt-2 text-[9px] uppercase tracking-[0.14em] text-fuchsia-200/80 md:text-[10px]">
                       {item.demand || item.difficulty || item.exam_date || (type === "exam" ? "Exam guide" : "Career guide")}
                     </p>

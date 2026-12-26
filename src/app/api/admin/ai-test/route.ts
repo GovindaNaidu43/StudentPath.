@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     if (!body || typeof body !== "object" || !("prompt" in body)) {
       return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
     }
-    const prompt = requestString((body as { prompt?: unknown }).prompt, "prompt", 12000);
+    const prompt = requestString((body as { prompt?: unknown }).prompt, "prompt", 4000);
 
     const apiKey = process.env.GEMINI_API_KEY;
 

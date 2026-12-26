@@ -1,7 +1,8 @@
-import { supabase } from "@/lib/supabase/client";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import Link from "next/link";
 
 export default async function AdminPage() {
+  const supabase = await createSupabaseServerClient();
 
   /* ── Live stats from Supabase ─────────────────── */
 

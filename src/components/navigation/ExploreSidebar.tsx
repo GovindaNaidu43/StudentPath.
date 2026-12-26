@@ -35,10 +35,10 @@ const items: Array<{
   icon: typeof BriefcaseBusiness;
   color: string;
 }> = [
-  { label: "Careers", section: "careers", icon: BriefcaseBusiness, color: "text-fuchsia-300" },
-  { label: "Exams", section: "exams", icon: GraduationCap, color: "text-cyan-300" },
-  { label: "Colleges", section: "colleges", icon: Compass, color: "text-amber-300" },
-  { label: "Skills", section: "skills", icon: Lightbulb, color: "text-emerald-300" },
+  { label: "Careers", section: "careers", icon: BriefcaseBusiness, color: "text-white" },
+  { label: "Exams", section: "exams", icon: GraduationCap, color: "text-white" },
+  { label: "Colleges", section: "colleges", icon: Compass, color: "text-white" },
+  { label: "Skills", section: "skills", icon: Lightbulb, color: "text-white" },
 ];
 
 export default function ExploreSidebar({
@@ -49,11 +49,11 @@ export default function ExploreSidebar({
   filteredResults,
 }: Props) {
   return (
-    <aside className="group fixed inset-y-0 left-0 z-[80] hidden w-16 flex-col items-center border-r border-white/[0.08] bg-[#080b12]/90 py-6 shadow-[20px_0_60px_rgba(0,0,0,0.28)] backdrop-blur-2xl transition-[width,background-color] duration-300 ease-out hover:w-48 md:flex">
+    <aside className="group fixed inset-y-0 left-0 z-[80] hidden w-16 flex-col items-center border-r border-white/[0.10] bg-[#0B0B0D] py-6 shadow-[20px_0_60px_rgba(0,0,0,0.28)] backdrop-blur-2xl transition-[width,background-color] duration-300 ease-out hover:w-48 md:flex">
       <Link
         href="/"
         aria-label="StudentPath home"
-        className="mb-12 flex h-10 w-[calc(100%-24px)] items-center justify-start gap-3 overflow-hidden rounded-xl bg-gradient-to-br from-fuchsia-500 to-cyan-400 px-0 text-lg font-black text-white shadow-[0_0_24px_rgba(217,70,239,0.4)] transition-[width,padding] duration-300 group-hover:px-0"
+        className="g-focus-ring mb-12 flex h-10 w-[calc(100%-24px)] items-center justify-start gap-3 overflow-hidden rounded-xl border border-white/10 bg-[#0B0B0D] px-0 text-lg font-black text-white transition-[width,padding] duration-300 group-hover:px-0"
       >
         <span className="flex h-10 w-10 shrink-0 items-center justify-center">S</span>
         <span className="whitespace-nowrap text-sm opacity-0 transition-opacity duration-200 group-hover:opacity-100">StudentPath</span>
@@ -66,10 +66,10 @@ export default function ExploreSidebar({
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Search paths"
           aria-label="Search careers and exams"
-          className="h-10 w-full rounded-xl border border-white/10 bg-white/[0.06] pl-10 pr-3 text-sm text-white opacity-0 outline-none backdrop-blur-xl placeholder:text-zinc-600 transition-opacity duration-200 focus:border-fuchsia-400/60 group-hover:opacity-100"
+          className="h-10 w-full rounded-xl border border-white/10 bg-[#0B0B0D] pl-10 pr-3 text-sm text-white opacity-0 outline-none backdrop-blur-xl placeholder:text-zinc-400 transition-opacity duration-200 focus:border-[#4285F4] group-hover:opacity-100"
         />
         {search && (
-          <div className="absolute left-3 right-3 top-12 overflow-hidden rounded-xl border border-white/10 bg-[#121212]/95 shadow-2xl backdrop-blur-xl">
+          <div className="absolute left-3 right-3 top-12 overflow-hidden rounded-xl border border-white/10 bg-[#0B0B0D] shadow-2xl backdrop-blur-xl">
             {filteredResults.length > 0 ? (
               filteredResults.slice(0, 6).map((item) => (
                 <Link
@@ -78,7 +78,7 @@ export default function ExploreSidebar({
                   onClick={() => setSearch("")}
                   className="block border-b border-white/[0.06] px-3 py-3 text-sm text-zinc-200 transition hover:bg-white/[0.08]"
                 >
-                  <span className="mr-2 text-fuchsia-300">
+                  <span className="mr-2 text-zinc-400">
                     {item.type === "career" ? "Career" : "Exam"}
                   </span>
                   {item.title}
@@ -107,7 +107,7 @@ export default function ExploreSidebar({
                   : "text-zinc-500 hover:bg-gradient-to-r hover:from-white/[0.08] hover:to-transparent hover:text-white"
               }`}
             >
-              {active && <span className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-fuchsia-400" />}
+              {active && <span className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-[#4285F4]" />}
               <span className="flex h-12 w-10 shrink-0 items-center justify-center">
                 <Icon size={20} className={active ? color : "transition-colors group-hover/item:text-white"} strokeWidth={1.8} />
               </span>

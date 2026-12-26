@@ -22,6 +22,34 @@ export function jsonArrayValue(value: FormDataEntryValue | null, field: string) 
   }
 }
 
+export function careerRecordArrayValue(
+  value: FormDataEntryValue | null,
+  field: string,
+  allowedFields: readonly string[],
+  maxRows = 100
+) {
+  const rows = jsonArrayValue(value, field);
+  if (rows.length > maxRows) throw new Error(`${field} has too many rows`);
+
+  return rows.map((row) => {
+    if (!row || typeof row !== "object" || Array.isArray(row)) {
+      throw new Error(`Invalid ${field} row`);
+    }
+    const candidate = row as Record<string, unknown>;
+    const result: Record<string, unknown> = {};
+    for (const key of allowedFields) {
+      if (candidate[key] === undefined) continue;
+      if (typeof candidate[key] !== "string" && typeof candidate[key] !== "number") {
+        throw new Error(`Invalid ${field} field`);
+      }
+      const text = String(candidate[key]).trim();
+      if (text.length > 5000) throw new Error(`${field} field is too long`);
+      result[key] = candidate[key] === undefined ? undefined : text;
+    }
+    return result;
+  });
+}
+
 export function requestString(value: unknown, field: string, maxLength: number) {
   if (typeof value !== "string") throw new Error(`Invalid ${field}`);
   const text = value.trim();
